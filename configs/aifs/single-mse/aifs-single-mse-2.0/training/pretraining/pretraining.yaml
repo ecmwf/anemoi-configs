@@ -1,13 +1,22 @@
 defaults:
-- data: zarr
-- dataloader: native_grid
+- data: aifs-single-mse
+- dataloader: aifs-single-mse
 - diagnostics: evaluation
 - datamodule: single
-- hardware: slurm
+- hardware: default
 - graph: encoder_decoder_only
 - model: transformer
-- training: single_2.0
+- training: default
 - _self_
+
+
+# This is the default configuration for pre-training AIFS Single v2
+# on ERA5. It is recommended to use this as a base
+# configuration and modify it for your own needs.
+
+# For example to change from default GPU count:
+# hardware:
+#   num_gpus_per_node: 1
 
 config_validation: True
 
@@ -51,3 +60,9 @@ training:
     rate: 3.125e-5
     iterations: 260000
     min: 3e-7  # Not scaled by GPU
+
+
+### Set to restart a training run from a checkpoint
+# hardware:
+#   files:
+#     warm_start: ???

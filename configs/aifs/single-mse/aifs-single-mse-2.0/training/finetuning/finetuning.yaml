@@ -1,0 +1,71 @@
+defaults:
+- data: aifs-single-mse
+- dataloader: aifs-single-mse
+- diagnostics: evaluation
+- datamodule: single
+- hardware: default
+- graph: encoder_decoder_only
+- model: transformer
+- training: default
+- _self_
+
+
+# This is the default configuration for fine-tuning (rollout training) AIFS Single v2
+# on operational IFS analyses, including 5 months of e-suite data. It is recommended to use this as a base
+# configuration and modify it for your own needs.
+
+# For example to change from default GPU count:
+# hardware:
+#   num_gpus_per_node: 1
+
+config_validation: True
+
+hardware:
+  num_gpus_per_model: ${oc.decode:${oc.env:AIFS_NUM_GPUS_PER_MODEL,4}}
+
+diagnostics:
+  log:
+    mlflow:
+      enabled: True
+      offline: True
+      experiment_name: 'aifs-single-v2'
+      run_name: "AIFS 2.0: roll, 7 years of data inc 5 month esuite"
+      terminal: True
+  plot:
+    callbacks:
+      - _target_: anemoi.training.diagnostics.callbacks.plot.PlotLoss
+        # group parameters by categories when visualizing contributions to the loss
+        # one-parameter groups are possible to highlight individual parameters
+        parameter_groups:
+          moisture: [tp, cp, tcw]
+          sfc_wind: [10u, 10v]
+          cloud: [hcc, lcc, mcc]
+          wave: [cos_mwd, sin_mwd, mwp, swh, h1012, h1214, h1417, h1721, h2125, h2530, cdww]
+          snow: [snowc, sd]
+          land: [swvl2, swvl1, stl2, stl1, ro]
+        every_n_batches: ${diagnostics.plot.frequency.batch}
+
+model:
+  num_channels: 1024
+
+dataloader:
+  # for rollout training on hoppers, consider reducing the number of dataloader workers in case you run out of memory.
+  # this should reduce the runtime for the first 4 epochs, as the training run starts to be dataloader-bound.
+  num_workers:
+    training: 1
+    validation: 1
+
+training:
+  load_weights_only: True
+  max_epochs: 12
+  lr:
+    rate: 8e-7  # effective batchsize is 16
+    iterations: 7500  # approx 630 steps * 12 epochs
+    min: 3e-7  # Not scaled by GPU
+    warmup: 100
+  rollout:
+    epoch_increment: 1
+    max: 12
+
+  # path/run id of the pre-training run to fork from
+  fork_run_id: ${oc.decode:${oc.env:PRETRAINING_RUN_ID}}

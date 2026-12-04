@@ -1,7 +1,7 @@
----
+
 defaults:
-- paths: paths
-- files: single
+- paths: aifs-single-mse
+- files: aifs-single-mse
 
 # number of GPUs per node and number of nodes (for DDP)
 accelerator: auto

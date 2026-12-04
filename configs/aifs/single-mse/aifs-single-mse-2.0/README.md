@@ -91,6 +91,7 @@ There are no changes in horiztonal resolution compared to previous version AIFS 
   - [AIFS: ECMWF's data-driven forecasting system (2024)](https://arxiv.org/abs/2406.01465)
   - [An update to ECMWF's machine-learned weather forecast model AIFS (2025)](https://arxiv.org/abs/2509.18994)
   - [Representing the Surface Ocean in ECMWF's data-driven forecasting system AIFS (2026)](https://arxiv.org/abs/2604.25559)
+  - [Implementation of AIFS v2 (2026)](https://www.ecmwf.int/en/newsletter/187/news/implementation-aifs-v2)
 ---
 
 ## Data details
@@ -251,6 +252,7 @@ All papers:
   - [AIFS: ECMWF's data-driven forecasting system (2024)](https://arxiv.org/abs/2406.01465)
   - [An update to ECMWF's machine-learned weather forecast model AIFS (2025)](https://arxiv.org/abs/2509.18994)
   - [Representing the Surface Ocean in ECMWF's data-driven forecasting system AIFS (2026)](https://arxiv.org/abs/2604.25559)
+  - [Implementation of AIFS v2 (2026)](https://www.ecmwf.int/en/newsletter/187/news/implementation-aifs-v2)
 
 Blog posts:
 - [Integrating snow fields into AIFS v2 (2026)](https://www.ecmwf.int/en/newsletter/186/news/integrating-snow-fields-aifs-v2)
