@@ -1,0 +1,12 @@
+# Specification of the operational analysis dataset and the e-suite datasets
+dataset: aifs-od-an-oper-0001-mars-${data.resolution}-2016-2025-6h-v1-for-single-v2.zarr
+dataset_esuite: aifs-rd-an-oper-ioku-mars-n320-2024-2024-6h-v2.zarr
+dataset_esuite_DJF: aifs-rd-an-oper-isgx-mars-n320-2024-2025-6h-v2.zarr
+graph: graph_enc_proc_dec_${data.resolution}.pt
+truncation: null
+truncation_inv: null
+checkpoint:
+  every_n_epochs: anemoi-by_epoch-epoch_{epoch:03d}-step_{step:06d}
+  every_n_train_steps: anemoi-by_step-epoch_{epoch:03d}-step_{step:06d}
+  every_n_minutes: anemoi-by_time-epoch_{epoch:03d}-step_{step:06d}
+warm_start: null

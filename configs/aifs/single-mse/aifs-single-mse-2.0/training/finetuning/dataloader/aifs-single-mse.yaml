@@ -37,7 +37,7 @@ limit_batches:
   validation: null
   test: 20
 
-# set a custom mask for grid points.
+# set a custom mask for grid points.
 # Useful for LAM (dropping unconnected nodes from forcing dataset)
 grid_indices:
   _target_: anemoi.training.data.grid_indices.FullGrid
@@ -53,25 +53,45 @@ grid_indices:
 dataset: ${hardware.paths.data}/${hardware.files.dataset}
 
 training:
-  dataset: ${hardware.paths.data}/${hardware.files.dataset}
-  frequency: ${data.frequency}
-  drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
+  dataset:
+    concat:
+    - dataset: ${hardware.paths.data}/${hardware.files.dataset}
+      frequency: ${data.frequency}
+      start: 2018-01-01
+      end: 2024-05-01
+      drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
+    - dataset: ${hardware.paths.data}/${hardware.files.dataset_esuite}
+      frequency: ${data.frequency}
+      start: 2024-05-02
+      end: 2024-09-08
+      drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
+    - dataset: ${hardware.paths.data}/${hardware.files.dataset}
+      frequency: ${data.frequency}
+      start: 2024-09-09
+      end: 2024-11-30
+      drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
+    - dataset: ${hardware.paths.data}/${hardware.files.dataset_esuite_DJF}
+      frequency: ${data.frequency}
+      start: 2024-12-01
+      end: 2024-12-31
+      drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
   start: null
-  end: 2022
+  end: 2024-12-31
+  drop: []
 
 validation:
-  dataset: ${hardware.paths.data}/${hardware.files.dataset}
+  dataset: ${hardware.paths.data}/${hardware.files.dataset_esuite_DJF}
   frequency: ${data.frequency}
+  start: 2025-03-01
+  end: null
   drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
-  start: 2023
-  end: 2023
 
-validation_rollout: 1 # number of rollouts to use for validation, must be equal or greater than rollout expected by callbacks
+validation_rollout: 1 # number of rollouts to use for validation, must be equal or greater than rollout expected by callbacks
 
 test:
-  dataset: ${hardware.paths.data}/${hardware.files.dataset}
+  dataset: ${hardware.paths.data}/${hardware.files.dataset_esuite_DJF}
   frequency: ${data.frequency}
-  drop: [t_1, u_1, v_1, w_1, z_1, t_30, u_30, v_30, w_30, z_30, t_70, u_70, v_70, w_70, z_70]
-  start: 2023
+  start: 2025-03-01
   end: null
   drop: []
+
